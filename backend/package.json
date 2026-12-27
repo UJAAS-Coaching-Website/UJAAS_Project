@@ -9,6 +9,7 @@
     "start": "node src/index.js",
     "db:test": "node scripts/db-test.js",
     "db:migrate": "node scripts/migrate.js",
+    "db:create-admin": "node scripts/create-admin.js",
     "db:migrate:delete-cascade-hardening": "node scripts/migrate-delete-cascade-hardening.js",
     "db:migrate:student-ratings-decimal": "node scripts/migrate-student-ratings-decimal.js",
     "db:audit:storage-refs": "node scripts/audit-storage-references.js",

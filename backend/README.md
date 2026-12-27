@@ -131,6 +131,26 @@ Database:
 - `npm run db:seed`
 - `npm run db:status`
 - `npm run db:reset`
+- `npm run db:create-admin` - create an admin using `ADMIN_EMAIL` and `ADMIN_PASSWORD`
+
+To create an initial admin after applying the schema, run this from `backend/` in a shell whose `DATABASE_URL` points to the intended PostgreSQL database (for example, your Neon connection string in `backend/.env`). In PowerShell, enter the password through a hidden prompt:
+
+```powershell
+$securePassword = Read-Host "Admin password" -AsSecureString
+$passwordPointer = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($securePassword)
+try {
+  $env:ADMIN_EMAIL = "admin@example.com"
+  $env:ADMIN_NAME = "Admin"
+  $env:ADMIN_PASSWORD = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($passwordPointer)
+  npm run db:create-admin
+} finally {
+  Remove-Item Env:ADMIN_PASSWORD, Env:ADMIN_EMAIL, Env:ADMIN_NAME -ErrorAction SilentlyContinue
+  [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($passwordPointer)
+  $securePassword.Dispose()
+}
+```
+
+Run this with the intended database's `DATABASE_URL` configured. The command hashes the password using the application's password helper and refuses to overwrite an existing account.
 
 Storage/cache utilities:
 
